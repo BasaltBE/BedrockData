@@ -1,0 +1,122 @@
+[
+  {
+    "identifier": "minecraft:coal_ore",
+    "minExperience": 0,
+    "maxExperience": 2,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:deepslate_coal_ore",
+    "minExperience": 0,
+    "maxExperience": 2,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:diamond_ore",
+    "minExperience": 3,
+    "maxExperience": 7,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:deepslate_diamond_ore",
+    "minExperience": 3,
+    "maxExperience": 7,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:emerald_ore",
+    "minExperience": 3,
+    "maxExperience": 7,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:deepslate_emerald_ore",
+    "minExperience": 3,
+    "maxExperience": 7,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:lapis_ore",
+    "minExperience": 2,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:deepslate_lapis_ore",
+    "minExperience": 2,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:nether_gold_ore",
+    "minExperience": 0,
+    "maxExperience": 1,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:quartz_ore",
+    "minExperience": 2,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:redstone_ore",
+    "minExperience": 1,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:lit_redstone_ore",
+    "minExperience": 1,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:deepslate_redstone_ore",
+    "minExperience": 1,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:lit_deepslate_redstone_ore",
+    "minExperience": 1,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:sculk",
+    "minExperience": 1,
+    "maxExperience": 1,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:sculk_sensor",
+    "minExperience": 5,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:sculk_shrieker",
+    "minExperience": 5,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:sculk_catalyst",
+    "minExperience": 5,
+    "maxExperience": 5,
+    "silkTouchDropsXp": false
+  },
+  {
+    "identifier": "minecraft:creaking_heart",
+    "minExperience": 20,
+    "maxExperience": 24,
+    "naturallyGenerated": true
+  },
+  {
+    "identifier": "minecraft:mob_spawner",
+    "minExperience": 15,
+    "maxExperience": 43,
+    "requiresPickaxe": true
+  }
+]

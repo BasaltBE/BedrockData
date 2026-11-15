@@ -13,6 +13,8 @@ import { PrepareServerAction } from "./actions/prepare-server";
 import { ParseAction } from "./protocol/actions/parse";
 import { BdsEvents } from "./events";
 import { GenerateSoundIdentifiersAction } from "./data/generate-sound-identifiers";
+import { GenerateExperienceDropsAction } from "./data/generate-experience-drops";
+import { GenerateBinAction } from "./data/generate-bin";
 
 class Bds extends BdsEvents {
 	readonly actions: {
@@ -21,8 +23,10 @@ class Bds extends BdsEvents {
 		generateDocs: GenerateDocsAction;
 		runServer: RunServerAction;
 		generateBlockTypes: GenerateBlockTypesAction;
+		generateBin: GenerateBinAction;
 		generateEntityTypes: GenerateEntityTypesAction;
 		generateEntityDrops: GenerateEntityDropsAction;
+		generateExperienceDrops: GenerateExperienceDropsAction;
 		generateEnchantmentTypes: GenerateEnchantmentTypesAction;
 		generateTreeTypes: GenerateTreeTypesAction;
 		generateItemTypes: GenerateItemTypesAction;
@@ -57,6 +61,7 @@ class Bds extends BdsEvents {
 				dataPath,
 				resolve(outputPath, "block-types.json"),
 			),
+			generateBin: new GenerateBinAction(outputPath),
 			generateEntityTypes: new GenerateEntityTypesAction(
 				dataPath,
 				outputPath,
@@ -65,6 +70,11 @@ class Bds extends BdsEvents {
 			generateEntityDrops: new GenerateEntityDropsAction(
 				this.serverPath,
 				resolve(outputPath, "entity_drops.json"),
+			),
+			generateExperienceDrops: new GenerateExperienceDropsAction(
+				this.serverPath,
+				resolve(resourcesPath, "block-experience-drops.json"),
+				outputPath,
 			),
 			generateEnchantmentTypes: new GenerateEnchantmentTypesAction(
 				this.serverPath,

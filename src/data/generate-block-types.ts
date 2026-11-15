@@ -155,7 +155,6 @@ class GenerateBlockTypesAction extends Action<[], void> {
 			}
 		}
 		const permutations: Array<{
-			identifier: string;
 			hash: number;
 			state: Record<string, string | number | boolean>;
 		}> = [];
@@ -175,6 +174,7 @@ class GenerateBlockTypesAction extends Action<[], void> {
 				nameHash: [number, number];
 				version: number;
 				tags: string[];
+				hashes: number[];
 				components: Record<string, unknown>;
 				states: string[];
 				attributes: Record<string, unknown> | null;
@@ -191,7 +191,6 @@ class GenerateBlockTypesAction extends Action<[], void> {
 				]),
 			) as Record<string, string | number | boolean>;
 			permutations.push({
-				identifier: state.name,
 				hash: state.network_id,
 				state: values,
 			});
@@ -217,12 +216,14 @@ class GenerateBlockTypesAction extends Action<[], void> {
 				nameHash: state.name_hash,
 				version: state.version,
 				tags: tagsByName.get(state.name) ?? propertyTags ?? [],
+				hashes: [],
 				components:
 					componentsByName.get(state.name) ?? propertyComponents ?? {},
 				states: [],
 				attributes: attributesByName.get(normalizeName(state.name)) ?? null,
 				data: {},
 			};
+			block.hashes.push(state.network_id);
 			const data = dataByHash.get(hash);
 			const {
 				name: _name,
@@ -244,6 +245,7 @@ class GenerateBlockTypesAction extends Action<[], void> {
 				return {
 					identifier: block.identifier,
 					states: block.states.sort(),
+					hashes: block.hashes,
 					components: block.components,
 					tags: block.tags,
 					air: legacy?.air ?? block.identifier === "minecraft:air",

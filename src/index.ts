@@ -81,10 +81,12 @@ try {
 		await bds.actions.generateBlockTypes.run();
 		await bds.actions.generateEntityTypes.run();
 		await bds.actions.generateEntityDrops.run();
+		await bds.actions.generateExperienceDrops.run();
 		await bds.actions.generateEnchantmentTypes.run();
 		await bds.actions.generateTreeTypes.run();
 		await bds.actions.generateItemTypes.run();
 		await bds.actions.generateSoundIdentifiers.run();
+		await bds.actions.generateBin.run();
 	}
 } finally {
 	if (!serverClosed) server.close();
