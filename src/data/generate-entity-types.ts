@@ -149,9 +149,12 @@ class GenerateEntityTypesAction extends Action<[], void> {
 			nbt.parse(
 				await readFile(resolve(this.dataPath, "entity_properties.nbt")),
 			),
-			nbt.parse(
-				await readFile(resolve(this.dataPath, "entity_identifiers.dat")),
-			),
+			readFile(resolve(this.dataPath, "entity_identifiers.nbt"))
+				.catch((error: NodeJS.ErrnoException) => {
+					if (error.code !== "ENOENT") throw error;
+					return readFile(resolve(this.dataPath, "entity_identifiers.dat"));
+				})
+				.then((data) => nbt.parse(data)),
 		]);
 		const legacyEntities = await readFile(
 			resolve(this.dataPath, "..", "..", ".old", "dump", "entity_types.json"),

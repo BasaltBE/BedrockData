@@ -37,7 +37,10 @@ async function readEntityDrops() {
     try {
       entity = dimension.spawnEntity(type.id, { x: 0, y: -60, z: 0 })
     } catch (error) {
-      console.warn(`Entity drop sample skipped for ${type.id}: ${String(error)}`)
+      const message = String(error)
+      if (!message.includes("(is_summonable is set to false in the entity definition file)")) {
+        console.warn(`Entity drop sample skipped for ${type.id}: ${message}`)
+      }
       continue
     }
 
